@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% block navbar %}
+    <header>
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="{% url 'task_list' %}" class="nav-logo">Task Manager</a>
+            </div>
+            <div class="nav-right">
+                {% if user.is_authenticated %}
+                    <span class="welcome">Welcome, {{ user.username }}!</span>
+                    <a href="{% url 'task_create' %}" class="nav-button">Create Task</a>
+                    <a href="{% url 'logout' %}" class="nav-button">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-button">Login</a>
+                    <a href="{% url 'register' %}" class="nav-button">Register</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    {% endblock %}
+
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="message {{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

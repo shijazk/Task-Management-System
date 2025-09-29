@@ -1,0 +1,40 @@
+{% extends 'tasks/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="tasks-header">
+    <h1>My Tasks</h1>
+    <form method="GET" class="search-form">
+        <input type="text" name="search" placeholder="Search tasks..." value="{{ search_query }}">
+        <button type="submit" class="button">Search</button>
+    </form>
+</div>
+
+<ul class="task-list">
+    {% for task in page_obj %}
+        <li class="task-item">
+            <span class="task-title {% if task.completed %}completed{% endif %}">{{ task.title }}</span>
+            <div class="task-actions">
+                <a href="{% url 'task_detail' task.pk %}" class="action-button">View</a>
+                <a href="{% url 'task_update' task.pk %}" class="action-button">Edit</a>
+                <a href="{% url 'task_delete' task.pk %}" class="action-button">Delete</a>
+                <a href="{% url 'task_toggle_complete' task.pk %}" class="action-button">
+                    {% if task.completed %}Mark Incomplete{% else %}Mark Complete{% endif %}
+                </a>
+            </div>
+        </li>
+    {% empty %}
+        <li>No tasks found.</li>
+    {% endfor %}
+</ul>
+
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}" class="button">Previous</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&search={{ search_query }}" class="button">Next</a>
+    {% endif %}
+</div>
+{% endblock %}

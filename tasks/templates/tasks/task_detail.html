@@ -1,0 +1,19 @@
+{% extends 'tasks/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container form-container">
+    <h2>Task Details</h2>
+    <p><strong>Title:</strong> {{ task.title }}</p>
+    <p><strong>Description:</strong> {{ task.description }}</p>
+    <p><strong>Status:</strong> {% if task.completed %}Completed{% else %}Incomplete{% endif %}</p>
+    <p><strong>Created At:</strong> {{ task.created_at }}</p>
+    <p><strong>Updated At:</strong> {{ task.updated_at }}</p>
+
+    <div class="task-actions">
+        <a href="{% url 'task_update' task.pk %}" class="action-button">Edit</a>
+        <a href="{% url 'task_delete' task.pk %}" class="action-button">Delete</a>
+        <a href="{% url 'task_list' %}" class="action-button">Back</a>
+    </div>
+</div>
+{% endblock %}
